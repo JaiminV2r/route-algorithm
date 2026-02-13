@@ -1,0 +1,134 @@
+:root {
+    --tile-size: 70px;
+    --road-color: #4CAF50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    background: #f0f2f5;
+    color: #333;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Legend Sidebar */
+.legend {
+    width: 220px;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.key {
+    background: #e67e22;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.mini-tile {
+    width: 30px;
+    height: 30px;
+    background-color: white;
+    margin-right: 10px;
+    border-radius: 3px;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+}
+
+.config-bar {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-primary {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.result-box {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+.valid { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+.invalid { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+
+/* Grid and Road Assets */
+#grid-container {
+    display: grid;
+    background: #ccc;
+    gap: 1px;
+    border: 3px solid #333;
+}
+
+.tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    background-color: white;
+    position: relative;
+    background-size: cover;
+}
+
+.tile input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    position: absolute;
+    z-index: 2;
+    outline: none;
+}
+
+/* Hide input arrows */
+.tile input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* SVG Road Definitions (Applied via Classes) */
+.type-0 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect y='35' width='100' height='30' fill='%234CAF50'/%3E%3C/svg%3E"); }
+.type-1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='35' width='30' height='100' fill='%234CAF50'/%3E%3C/svg%3E"); }
+.type-2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 0 50 Q 50 50 50 100' stroke='%234CAF50' stroke-width='30' fill='none'/%3E%3C/svg%3E"); }
+.type-3 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 100 50 Q 50 50 50 100' stroke='%234CAF50' stroke-width='30' fill='none'/%3E%3C/svg%3E"); }
+.type-4 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 50 0 Q 50 50 100 50' stroke='%234CAF50' stroke-width='30' fill='none'/%3E%3C/svg%3E"); }
+.type-5 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 50 0 Q 50 50 0 50' stroke='%234CAF50' stroke-width='30' fill='none'/%3E%3C/svg%3E"); }
+
+.map-wrapper { position: relative; display: flex; align-items: center; }
+.marker { position: absolute; font-weight: bold; font-size: 12px; }
+.marker.start { left: -60px; color: blue; top: calc(var(--tile-size)/2 - 10px); }
+.marker.end { right: -50px; color: red; bottom: calc(var(--tile-size)/2 - 10px); }

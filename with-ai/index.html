@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Route Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="legend">
+            <h3>Road Types</h3>
+            <div class="legend-item"><span class="key">0</span> <div class="mini-tile type-0"></div> Horizontal</div>
+            <div class="legend-item"><span class="key">1</span> <div class="mini-tile type-1"></div> Vertical</div>
+            <div class="legend-item"><span class="key">2</span> <div class="mini-tile type-2"></div> Left-Bottom</div>
+            <div class="legend-item"><span class="key">3</span> <div class="mini-tile type-3"></div> Right-Bottom</div>
+            <div class="legend-item"><span class="key">4</span> <div class="mini-tile type-4"></div> Top-Right</div>
+            <div class="legend-item"><span class="key">5</span> <div class="mini-tile type-5"></div> Top-Left</div>
+        </aside>
+
+        <main class="main-content">
+            <h1>Route Algorithm Tester</h1>
+            
+            <div class="config-bar">
+                <label>Grid Size:</label>
+                <select id="gridSize" onchange="initGrid()">
+                    <option value="3">3 x 3</option>
+                    <option value="6">6 x 6</option>
+                    <option value="9">9 x 9</option>
+                </select>
+                <button class="btn-primary" onclick="handleTest()">Test Path</button>
+            </div>
+
+            <div id="resultBox" class="result-box">Enter road numbers (0-5) to build your path.</div>
+
+            <div class="map-wrapper">
+                <div class="marker start">ENTRY</div>
+                <div id="grid-container"></div>
+                <div class="marker end">EXIT</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
